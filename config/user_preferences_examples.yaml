@@ -1,0 +1,315 @@
+# Примеры пользовательских предпочтений для разных профилей
+
+# ===== ПРИМЕР 1: Senior Python Backend Developer =====
+backend_python_senior: &backend_python_senior
+  focus_areas:
+    - "Python backend development"
+    - "Technical leadership"
+    - "System architecture"
+    - "Team management"
+    - "Microservices"
+    - "High-load systems"
+
+  preferred_roles:
+    - "Tech Lead"
+    - "CTO"
+    - "Senior Python Developer"
+    - "Principal Engineer"
+    - "Backend Architect"
+    - "Engineering Manager"
+
+  technology_priorities:
+    python: 1.0
+    django: 0.9
+    fastapi: 0.9
+    postgresql: 0.8
+    redis: 0.7
+    docker: 0.8
+    kubernetes: 0.7
+    aws: 0.7
+    microservices: 0.9
+    rest_api: 0.8
+    graphql: 0.6
+
+  management_focus: true
+  minimum_level: "senior"
+  
+  additional_keywords:
+    - "архитектура"
+    - "высокие нагрузки"
+    - "команда разработки"
+    - "tech lead"
+    - "ведущий разработчик"
+    - "Principal"
+    - "Staff Engineer"
+
+  negative_keywords:
+    - "Junior"
+    - "стажировка"
+    - "без опыта"
+    - "PHP"
+    - "WordPress"
+    - "1C"
+
+  semantic_scoring:
+    semantic_weight: 0.6
+    classic_weight: 0.4
+    min_semantic_score: 0.4
+
+---
+
+# ===== ПРИМЕР 2: Frontend React Developer =====
+frontend_react: &frontend_react
+  focus_areas:
+    - "Frontend development"
+    - "React ecosystem"
+    - "TypeScript"
+    - "UI/UX implementation"
+    - "Modern build tools"
+    - "Component libraries"
+
+  preferred_roles:
+    - "Frontend Developer"
+    - "React Developer"
+    - "Senior Frontend Developer"
+    - "Frontend Team Lead"
+    - "UI Developer"
+
+  technology_priorities:
+    react: 1.0
+    typescript: 0.9
+    javascript: 0.8
+    html: 0.7
+    css: 0.7
+    webpack: 0.6
+    vite: 0.7
+    redux: 0.6
+    nextjs: 0.8
+    tailwind: 0.6
+    jest: 0.5
+
+  management_focus: false
+  minimum_level: "middle"
+  
+  additional_keywords:
+    - "SPA"
+    - "PWA"
+    - "адаптивная верстка"
+    - "респонсив"
+    - "компонентный подход"
+    - "state management"
+
+  negative_keywords:
+    - "legacy"
+    - "jQuery"
+    - "устаревшие технологии"
+    - "без React"
+
+  semantic_scoring:
+    semantic_weight: 0.7
+    classic_weight: 0.3
+    min_semantic_score: 0.5
+
+---
+
+# ===== ПРИМЕР 3: DevOps Engineer =====
+devops: &devops
+  focus_areas:
+    - "DevOps engineering"
+    - "Infrastructure automation"
+    - "Cloud platforms"
+    - "CI/CD pipelines"
+    - "Container orchestration"
+    - "Monitoring and logging"
+
+  preferred_roles:
+    - "DevOps Engineer"
+    - "SRE"
+    - "Cloud Engineer"
+    - "Platform Engineer"
+    - "Infrastructure Engineer"
+
+  technology_priorities:
+    docker: 1.0
+    kubernetes: 1.0
+    aws: 0.9
+    terraform: 0.9
+    ansible: 0.8
+    jenkins: 0.7
+    prometheus: 0.8
+    grafana: 0.7
+    helm: 0.8
+    gitlab_ci: 0.7
+
+  management_focus: false
+  minimum_level: "middle"
+  
+  additional_keywords:
+    - "Infrastructure as Code"
+    - "IaC"
+    - "облачная инфраструктура"
+    - "автоматизация"
+    - "мониторинг"
+    - "логирование"
+    - "высокая доступность"
+
+  negative_keywords:
+    - "manual deployment"
+    - "без автоматизации"
+    - "устаревшая инфраструктура"
+
+  semantic_scoring:
+    semantic_weight: 0.6
+    classic_weight: 0.4
+    min_semantic_score: 0.4
+
+---
+
+# ===== ПРИМЕР 4: Fullstack Developer =====
+fullstack: &fullstack
+  focus_areas:
+    - "Fullstack development"
+    - "End-to-end development"
+    - "Web applications"
+    - "API development"
+    - "Database design"
+
+  preferred_roles:
+    - "Fullstack Developer"
+    - "Software Engineer"
+    - "Web Developer"
+    - "Full Stack Engineer"
+
+  technology_priorities:
+    javascript: 0.9
+    typescript: 0.8
+    react: 0.8
+    nodejs: 0.9
+    python: 0.7
+    postgresql: 0.8
+    mongodb: 0.6
+    docker: 0.6
+    aws: 0.5
+
+  management_focus: false
+  minimum_level: "middle"
+  
+  additional_keywords:
+    - "полный стек"
+    - "end-to-end"
+    - "веб-приложения"
+    - "API интеграция"
+
+  negative_keywords:
+    - "только frontend"
+    - "только backend"
+    - "узкая специализация"
+
+  semantic_scoring:
+    semantic_weight: 0.5
+    classic_weight: 0.5
+    min_semantic_score: 0.3
+
+---
+
+# ===== ПРИМЕР 5: Junior Python Developer =====
+junior_python: &junior_python
+  focus_areas:
+    - "Python development"
+    - "Backend basics"
+    - "Learning and growth"
+    - "Web frameworks"
+    - "Database fundamentals"
+
+  preferred_roles:
+    - "Junior Python Developer"
+    - "Python Developer"
+    - "Backend Developer (Junior)"
+    - "Стажер Python"
+    - "Trainee Developer"
+
+  technology_priorities:
+    python: 1.0
+    django: 0.8
+    flask: 0.7
+    postgresql: 0.6
+    git: 0.8
+    linux: 0.5
+    html: 0.4
+    css: 0.4
+
+  management_focus: false
+  minimum_level: "junior"
+  
+  additional_keywords:
+    - "junior"
+    - "стажировка"
+    - "обучение"
+    - "менторинг"
+    - "рост"
+    - "начинающий"
+
+  negative_keywords:
+    - "senior"
+    - "lead"
+    - "много лет опыта"
+    - "управление командой"
+
+  semantic_scoring:
+    semantic_weight: 0.4
+    classic_weight: 0.6
+    min_semantic_score: 0.2
+
+---
+
+# ===== ПРИМЕР 6: Data Scientist =====
+data_scientist: &data_scientist
+  focus_areas:
+    - "Data Science"
+    - "Machine Learning"
+    - "Data Analysis"
+    - "Statistics"
+    - "Python for ML"
+    - "Data visualization"
+
+  preferred_roles:
+    - "Data Scientist"
+    - "ML Engineer"
+    - "Data Analyst"
+    - "Research Scientist"
+
+  technology_priorities:
+    python: 1.0
+    pandas: 0.9
+    numpy: 0.8
+    scikit_learn: 0.9
+    tensorflow: 0.8
+    pytorch: 0.8
+    jupyter: 0.7
+    sql: 0.8
+    r: 0.6
+
+  management_focus: false
+  minimum_level: "middle"
+  
+  additional_keywords:
+    - "машинное обучение"
+    - "анализ данных"
+    - "статистика"
+    - "модели"
+    - "алгоритмы"
+
+  negative_keywords:
+    - "без данных"
+    - "только веб-разработка"
+
+  semantic_scoring:
+    semantic_weight: 0.7
+    classic_weight: 0.3
+    min_semantic_score: 0.5
+
+# Инструкция по использованию:
+# 1. Выберите подходящий пример выше
+# 2. Скопируйте нужную секцию в файл user_preferences.yaml
+# 3. Адаптируйте под свой профиль и предпочтения
+# 4. Настройте веса технологий согласно своему опыту

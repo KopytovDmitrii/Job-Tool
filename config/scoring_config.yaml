@@ -1,0 +1,40 @@
+# Настройки скоринга
+scoring:
+  contact_bonus:
+    telegram: 0.3
+    email: 0.2
+    phone: 0.1
+  
+  technology_bonus:
+    docker: 0.1
+    kubernetes: 0.1
+    aws: 0.1
+    react: 0.15
+    typescript: 0.1
+    vue: 0.1
+    vue.js: 0.1
+  
+  level_bonus:
+    senior: 0.2
+    lead: 0.25
+  
+  company_bonus:
+    # Бонусы за известные компании
+    яндекс: 0.3
+    mail.ru: 0.25
+    сбер: 0.25
+    тинькофф: 0.25
+    авито: 0.2
+    ozon: 0.2
+  
+  negative_factors:
+    1c: -0.3
+    битрикс: -0.2
+    wordpress: -0.15
+    php: -0.1
+    стажировка: -0.2
+    без опыта: -0.15
+  
+  # Дополнительные бонусы
+  salary_bonus: 0.1
+  remote_work_bonus: 0.15

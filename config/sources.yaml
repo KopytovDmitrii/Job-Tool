@@ -1,0 +1,97 @@
+# Конфигурация источников данных
+telegram:
+  # API credentials будут браться из .env файла
+  # api_id: ''        
+  # api_hash: ''      
+  # phone: ''         
+  # bot_token: ''     
+  # chat_id: ''       
+  
+  # Настройки каналов - индивидуально для каждого
+  channels:
+    - name: 'testTGjobs'          # Test channel for development
+      enabled: true
+      initial_hours_back: 48      # Check more history for tests
+      regular_hours_back: 1       # Frequent checks for test posts
+      max_messages: 100
+      check_interval: 1           # Check every 5 minutes for testing
+      priority: 1                 # High priority for test channel
+      Callable: true
+
+# RSS источники - индивидуальные настройки
+rss_sources:
+  # Примеры настроек RSS источников:
+  # - name: 'Habr Career'
+  #   url: 'https://career.habr.com/vacancies.rss'
+  #   enabled: true
+  #   initial_days_back: 7        # Дней назад при первом запуске
+  #   regular_days_back: 1        # Дней назад при обычной работе
+  #   check_interval: 60          # Интервал проверки в минутах
+  #   priority: 1
+  #   timeout: 30
+  #   max_retries: 3
+    
+  # - name: 'Хабр Карьера Python'
+  #   url: 'https://career.habr.com/vacancies.rss?q=python'
+  #   enabled: true
+  #   initial_days_back: 14       # Больше дней для Python вакансий
+  #   regular_days_back: 2
+  #   check_interval: 45          # Чаще проверяем Python вакансии
+  #   priority: 1
+  #   timeout: 25
+  #   max_retries: 5
+    
+  # - name: 'HeadHunter RSS'
+  #   url: 'https://api.hh.ru/vacancies.rss?text=python'
+  #   enabled: false              # Отключен по умолчанию
+  #   initial_days_back: 3
+  #   regular_days_back: 1
+  #   check_interval: 120
+  #   priority: 3
+  #   timeout: 20
+  #   max_retries: 2
+# Веб-скраперы - индивидуальные настройки
+web_sources:
+  # Примеры настроек веб-скраперов:
+  # - name: 'GetMatch'
+  #   base_url: 'https://getmatch.ru'
+  #   enabled: true
+  #   scraper_type: 'dynamic'
+  #   initial_days_back: 3        # Дней назад при первом запуске
+  #   regular_days_back: 1        # Дней назад при обычной работе
+  #   check_interval: 120         # Интервал проверки в минутах
+  #   priority: 2
+  #   timeout: 60
+  #   max_retries: 2
+  #   request_delay: 3.0
+  #   search_urls:
+  #     - 'https://getmatch.ru/jobs?skills=python'
+  #     - 'https://getmatch.ru/jobs?skills=backend'
+    
+  # - name: 'Hirify'
+  #   base_url: 'https://hirify.ru'
+  #   enabled: true
+  #   scraper_type: 'static'
+  #   initial_days_back: 2
+  #   regular_days_back: 1
+  #   check_interval: 180         # Реже проверяем
+  #   priority: 3
+  #   timeout: 30
+  #   max_retries: 3
+  #   request_delay: 2.0
+  #   search_urls:
+  #     - 'https://hirify.ru/search?q=python'
+      
+  # - name: 'Freelance.ru Jobs'
+  #   base_url: 'https://freelance.ru'
+  #   enabled: false              # Отключен по умолчанию
+  #   scraper_type: 'static'
+  #   initial_days_back: 1
+  #   regular_days_back: 1
+  #   check_interval: 240
+  #   priority: 4
+  #   timeout: 45
+  #   max_retries: 1
+  #   request_delay: 5.0
+  #   search_urls:
+  #     - 'https://freelance.ru/projects?q=python'

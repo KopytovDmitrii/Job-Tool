@@ -1,0 +1,70 @@
+# Пользовательские предпочтения для семантического анализа
+
+# Фокусные области (приоритетные роли и направления)
+focus_areas:
+  - "Front-end development"
+  - "Technical management"
+  - "Front-end architecture"
+  - "Front-end team management"
+
+# Предпочитаемые роли (в порядке приоритета)
+preferred_roles:
+  - "Tech Lead"
+  - "CTO"
+  - "Senior Front-end Developer"
+  - "Tech Lead Front-end"
+  - "Front-end Architect"
+  - "Engineering Manager"
+
+# Приоритеты технологий (вес от 0.0 до 1.0)
+technology_priorities:
+  javascript: 0.9
+  typescript: 0.8
+  react: 0.8
+  nodejs: 0.9
+  frontend: 0.9
+  postgresql: 0.8
+  mongodb: 0.6
+  docker: 0.6
+  html: 0.7
+  css: 0.7
+  webpack: 0.6
+  vite: 0.7
+  redux: 0.6
+  nextjs: 0.8
+  tailwind: 0.6
+  jest: 0.5
+
+# Фокус на менеджменте и лидерстве
+management_focus: true
+
+# Минимальный уровень позиции
+minimum_level: "senior"
+
+# Дополнительные ключевые слова для поиска
+additional_keywords:
+  - "архитектура"
+  - "команда разработки"
+  - "tech lead"
+  - "ведущий разработчик"
+  - "Principal"
+  - "Staff Engineer"
+
+# Негативные ключевые слова (снижают приоритет)
+negative_keywords:
+  - "Junior"
+  - "стажировка"
+  - "без опыта"
+  - "PHP"
+  - "WordPress"
+  - "1C"
+  - "Битрикс"
+
+# Настройки семантического скоринга
+semantic_scoring:
+  # Вес семантического скора в итоговой оценке (0.0-1.0)
+  semantic_weight: 1.0
+  # Вес классического скора в итоговой оценке (0.0-1.0)  
+  classic_weight: 0.0
+  # Минимальный семантический скор для прохождения фильтра
+  min_semantic_score: 0.5

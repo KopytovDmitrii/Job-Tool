@@ -336,7 +336,7 @@ python src/main.py stop
 TELEGRAM_BOT_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN')
 TELEGRAM_CHAT_ID = os.getenv('TELEGRAM_CHAT_ID')
 
-# Trello настройки
+# Trello настройки (для фазы 2)
 TRELLO_API_KEY = os.getenv('TRELLO_API_KEY')
 TRELLO_TOKEN = os.getenv('TRELLO_TOKEN')
 TRELLO_BOARD_ID = os.getenv('TRELLO_BOARD_ID')
@@ -346,3 +346,223 @@ CHECK_INTERVAL = 3600  # каждый час
 MAX_JOBS_PER_RUN = 50
 RATE_LIMIT_DELAY = 2  # секунды между запросами
 ```
+
+## Детальная архитектура данных
+
+### Схема базы данных
+
+```sql
+-- Таблица вакансий
+CREATE TABLE jobs (
+    id TEXT PRIMARY KEY,
+    title TEXT NOT NULL,
+    company TEXT NOT NULL,
+    description TEXT,
+    location TEXT,
+    salary TEXT,
+    source_url TEXT UNIQUE NOT NULL,
+    source_type TEXT NOT NULL,
+    contact_info TEXT, -- JSON
+    tags TEXT, -- JSON array
+    score REAL DEFAULT 0.0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    processed_at TIMESTAMP,
+    is_sent BOOLEAN DEFAULT FALSE
+);
+
+-- Таблица источников RSS
+CREATE TABLE rss_sources (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    url TEXT UNIQUE NOT NULL,
+    last_updated TIMESTAMP,
+    is_active BOOLEAN DEFAULT TRUE
+);
+
+-- Таблица фильтров пользователя
+CREATE TABLE user_filters (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    keywords_include TEXT, -- JSON array
+    keywords_exclude TEXT, -- JSON array
+    min_salary INTEGER,
+    max_salary INTEGER,
+    locations TEXT, -- JSON array
+    remote_only BOOLEAN DEFAULT FALSE,
+    min_score REAL DEFAULT 0.0,
+    is_active BOOLEAN DEFAULT TRUE
+);
+```
+
+### API endpoints (внутренние)
+
+```python
+# Внутренние методы для модулей
+class JobProcessor:
+    def collect_rss_jobs() -> List[Job]
+    def filter_jobs(jobs: List[Job]) -> List[Job]
+    def deduplicate_jobs(jobs: List[Job]) -> List[Job]
+    def score_jobs(jobs: List[Job]) -> List[Job]
+    def save_jobs(jobs: List[Job]) -> None
+    def get_unsent_jobs() -> List[Job]
+    def mark_as_sent(job_id: str) -> None
+
+class TelegramNotifier:
+    def send_job_notification(job: Job) -> bool
+    def format_job_message(job: Job) -> str
+    def create_inline_keyboard(job: Job) -> InlineKeyboard
+```
+
+## Workflow диаграммы
+
+### Основной процесс обработки
+```mermaid
+flowchart TD
+    A[Запуск по расписанию] --> B[Сбор RSS данных]
+    B --> C[Парсинг вакансий]
+    C --> D[Применение фильтров]
+    D --> E[Дедупликация]
+    E --> F[Скоринг]
+    F --> G[Сохранение в БД]
+    G --> H[Получение неотправленных]
+    H --> I[Отправка в Telegram]
+    I --> J[Отметка как отправлено]
+    J --> K[Логирование]
+```
+
+### Обработка Telegram уведомлений
+```mermaid
+flowchart TD
+    A[Новая вакансия] --> B[Форматирование сообщения]
+    B --> C[Добавление inline кнопок]
+    C --> D[Отправка в чат]
+    D --> E[Ожидание действия пользователя]
+    E --> F{Действие?}
+    F -->|Создать Trello| G[Создание карточки]
+    F -->|Пропустить| H[Отметка как пропущено]
+    F -->|Важно| I[Повышение приоритета]
+    G --> J[Подтверждение]
+    H --> J
+    I --> J
+```
+
+### Процесс фильтрации
+```mermaid
+flowchart TD
+    A[Входящая вакансия] --> B{Содержит ключевые слова?}
+    B -->|Да| C{Не содержит исключения?}
+    B -->|Нет| Z[Отклонить]
+    C -->|Да| D{Подходящая зарплата?}
+    C -->|Нет| Z
+    D -->|Да| E{Подходящая локация?}
+    D -->|Нет| Z
+    E -->|Да| F[Принять]
+    E -->|Нет| G{Remote разрешен?}
+    G -->|Да и Remote| F
+    G -->|Нет| Z
+```
+
+## Обработка ошибок и восстановление
+
+### Стратегии обработки ошибок
+
+1. **RSS недоступен**
+   - Retry с экспоненциальной задержкой
+   - Пропуск источника после 3 неудач
+   - Логирование и уведомление администратора
+
+2. **Telegram API недоступен**
+   - Буферизация сообщений в БД
+   - Повторная отправка при восстановлении
+   - Fallback на email уведомления
+
+3. **База данных недоступна**
+   - Временное хранение в файлах
+   - Автоматическое восстановление при запуске
+   - Backup и восстановление данных
+
+### Мониторинг и логирование
+
+```python
+# Структура логов
+class LogEntry:
+    timestamp: datetime
+    level: str  # INFO, WARNING, ERROR
+    module: str  # rss_collector, telegram_bot, etc.
+    message: str
+    data: Optional[dict]
+    
+# Метрики для мониторинга
+class Metrics:
+    jobs_collected_total: int
+    jobs_filtered_out: int
+    jobs_sent_telegram: int
+    errors_count: int
+    last_successful_run: datetime
+```
+
+## Конфигурация развертывания
+
+### Docker Compose (опционально)
+```yaml
+version: '3.8'
+services:
+  job-automation:
+    build: .
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./config:/app/config
+    restart: unless-stopped
+```
+
+### Systemd Service
+```ini
+[Unit]
+Description=Job Automation Tool
+After=network.target
+
+[Service]
+Type=simple
+User=jobbot
+WorkingDirectory=/opt/job-automation
+Environment=PYTHONPATH=/opt/job-automation
+ExecStart=/opt/job-automation/venv/bin/python src/main.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+```
+
+## Безопасность и приватность
+
+### Защита данных
+- Шифрование чувствительных данных в БД
+- Ротация логов (максимум 30 дней)
+- Анонимизация контактной информации
+- Безопасное хранение API ключей
+
+### Соблюдение ограничений
+- Rate limiting для всех внешних API
+- Уважение к robots.txt
+- Минимизация сохраняемых персональных данных
+- Автоматическое удаление старых записей (>90 дней)
+
+## Расширения и интеграции
+
+### Готовность к расширению
+Система спроектирована для легкого добавления:
+- Новых источников данных (plugin архитектура)
+- Дополнительных каналов уведомлений
+- ML моделей для улучшения фильтрации
+- Веб-интерфейса для настройки
+
+### Возможные интеграции
+- **Email** - резервный канал уведомлений
+- **Slack** - корпоративные уведомления
+- **Notion** - альтернатива Trello
+- **Calendar** - планирование собеседований
+- **CV databases** - автоматическая подача резюме

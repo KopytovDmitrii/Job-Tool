@@ -1,0 +1,13 @@
+{
+  "first_run_completed": true,
+  "telegram_initialized": false,
+  "rss_initialized": false,
+  "web_initialized": false,
+  "last_telegram_collection": "2025-09-10T19:26:57.286495",
+  "last_rss_collection": null,
+  "last_web_collection": null,
+  "total_jobs_collected": 377,
+  "total_notifications_sent": 0,
+  "app_started_at": "2025-09-10T19:15:39.454300",
+  "last_restart": null
+}

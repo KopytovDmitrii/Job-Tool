@@ -1,0 +1,53 @@
+telegram:
+  # API credentials will be taken from environment variables only
+  # api_id: ''
+  # api_hash: ''
+  # phone: ''
+  bot_token: ''
+  chat_id: ''
+  session_name: "job_automation"
+  initial_hours_back: 24
+  regular_hours_back: 1
+  max_messages_per_channel: 50
+
+trello:
+  api_key: ''
+  token: ''
+  board_id: ''
+  default_list: '🆕 Новые вакансии'
+
+database:
+  url: 'sqlite+aiosqlite:///data/jobs.db'
+  echo: false
+
+scraping:
+  request_delay: 2.0
+  max_retries: 3
+  timeout: 30
+
+filtering:
+  keywords_include: []
+  keywords_exclude: []
+  min_score: 0.0
+  require_contact: false
+  remote_only: false
+  preferred_locations: []
+
+scheduling:
+  telegram_check_interval: 30
+  rss_check_interval: 60
+  web_scraping_interval: 120
+  daily_summary_time: '09:00'
+  max_jobs_per_run: 50
+  immediate_notifications: true
+
+logging:
+  level: 'DEBUG'
+  format: '{time:YYYY-MM-DD HH:mm:ss} | {level: <8} | {name: <30} | {message}'
+  file_path: 'logs/job_automation.log'
+  rotation: '1 day'
+  retention: '30 days'
+
+environment: 'development'
+debug: true
+data_retention_days: 30
